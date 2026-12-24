@@ -126,6 +126,15 @@ class MockSeiRequestHandler(BaseHTTPRequestHandler):
         path = parsed.path
         qs = {k: v[0] for k, v in parse_qs(parsed.query).items()}
 
+        if path == "/health":
+            body = b'{"status":"ok"}'
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
         if path in ("/", "/sei", "/sei/", "/sip", "/sip/"):
             self._redirect("/sip/login.php")
             return
