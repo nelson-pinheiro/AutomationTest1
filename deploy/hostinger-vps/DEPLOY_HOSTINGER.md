@@ -9,50 +9,39 @@ O `mock_sei` usa apenas a biblioteca padrão do Python 3 (sem banco de dados e s
 
 ---
 
-## Opção 1 — Com Docker Compose (mais rápida)
+## Opção 1 — Instalação em 1 único comando (recomendada)
 
-Conecte no seu VPS via SSH (ou pelo **Terminal do navegador** no hPanel da Hostinger):
+Abra o **Terminal do navegador** no hPanel da Hostinger (ou conecte por SSH) e cole apenas esta linha:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nelson-pinheiro/AutomationTest1/main/deploy/hostinger-vps/install.sh | bash
+```
+
+O script automaticamente:
+- clona/atualiza o repositório em `/opt/AutomationTest1`;
+- sobe com **Docker Compose** (ou cai automaticamente para **Python 3 + systemd** se não houver Docker);
+- libera a porta `8080` no UFW (se o firewall estiver ativo);
+- valida `/health` e exibe na tela o link pronto `http://IP_DO_SEU_VPS:8080/sip/login.php` para abrir no celular.
+
+---
+
+## Opção 2 — Deploy automático pelo GitHub Actions (1 clique no GitHub)
+
+1. No repositório no GitHub, acesse **Settings → Secrets and variables → Actions → New repository secret** e cadastre:
+   - `VPS_HOST`: IP público do seu VPS da Hostinger
+   - `VPS_USER`: usuário SSH (ex.: `root`)
+   - `VPS_SSH_KEY`: chave privada SSH autorizada no VPS
+   - `VPS_PORT` *(opcional)*: porta SSH (padrão `22`)
+2. Acesse a aba **Actions → Deploy Mock SEI (Hostinger VPS) → Run workflow**.
+
+---
+
+## Opção 3 — Manual com Docker Compose
 
 ```bash
 git clone https://github.com/nelson-pinheiro/AutomationTest1.git
 cd AutomationTest1
 docker compose up -d --build
-```
-
-Libere a porta `8080` no firewall (se o UFW estiver ativo):
-
-```bash
-sudo ufw allow 8080/tcp
-```
-
-Pronto! Abra no navegador do celular:
-
-```text
-http://IP_DO_SEU_VPS:8080/sip/login.php
-```
-
-Para verificar se está saudável:
-
-```bash
-curl http://127.0.0.1:8080/health
-# {"status":"ok"}
-```
-
----
-
-## Opção 2 — Sem Docker (Python 3 + systemd no Ubuntu/Debian)
-
-```bash
-sudo git clone https://github.com/nelson-pinheiro/AutomationTest1.git /opt/AutomationTest1
-sudo cp /opt/AutomationTest1/deploy/hostinger-vps/mock-sei.service /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now mock-sei
-sudo systemctl status mock-sei
-```
-
-Libere a porta `8080` no firewall (se aplicável):
-
-```bash
 sudo ufw allow 8080/tcp
 ```
 
@@ -83,8 +72,6 @@ sudo nginx -t && sudo systemctl reload nginx
 ```bash
 sudo certbot --nginx -d sei-teste.seudominio.com.br
 ```
-
-*(Dica de segurança: ao usar Nginx, altere o `docker-compose.yml` para `"127.0.0.1:8080:8080"` ou `--host 127.0.0.1` no `systemd` e feche a porta 8080 no UFW.)*
 
 ---
 
