@@ -1,0 +1,9 @@
+services:
+  mock-sei:
+    build: .
+    container_name: mock-sei
+    restart: unless-stopped
+    ports:
+      # Para acesso direto por IP:PORTA (ex: http://SEU_IP:8080)
+      # Se usar Nginx na mesma máquina, troque para "127.0.0.1:8080:8080"
+      - "${MOCK_SEI_PORT:-8080}:8080"

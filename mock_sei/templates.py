@@ -94,6 +94,24 @@ h1, h2, h3 { margin-top: 0; color: #0d4b7a; }
 .badge-publico { background: #e3f2fd; color: #0d47a1; }
 .badge-restrito { background: #fff3e0; color: #e65100; }
 .badge-sigiloso { background: #ffebee; color: #b71c1c; }
+
+@media (max-width: 768px) {
+  .sei-topbar { height: auto; flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+  .sei-topbar-right { width: 100%; flex-wrap: wrap; gap: 6px; }
+  #frmPesquisaRapida { flex: 1 1 100%; }
+  #txtPesquisaRapida { flex: 1; min-width: 0; }
+  .sei-layout { flex-direction: column; }
+  .sei-sidebar { width: 100%; padding: 6px 8px; }
+  .sei-sidebar ul { display: flex; gap: 6px; overflow-x: auto; }
+  .sei-sidebar li a { padding: 7px 10px; border-left: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .sei-sidebar li a:hover, .sei-sidebar li a.active { border-left: none; border-bottom-color: #4db2ff; }
+  .sei-main { padding: 12px; }
+  .sei-grid-2 { grid-template-columns: 1fr; }
+  .infraTable { display: block; overflow-x: auto; }
+  .sei-workspace { flex-direction: column; height: auto; min-height: calc(100vh - 90px); }
+  #ifrArvore { width: 100%; height: 220px; border-right: none; border-bottom: 2px solid #c5d1dc; }
+  #ifrVisualizacao { width: 100%; min-height: 520px; }
+}
 """
 
 
@@ -114,7 +132,7 @@ def _render_shell(title: str, session: dict[str, str], active: str, content: str
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SEI - {escape(title)}</title>
   <style>{BASE_CSS}</style>
 </head>
@@ -156,7 +174,7 @@ def render_login(error: str = "", usuario: str = "", orgao: str = "MGI") -> str:
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SEI - Acesso ao Sistema</title>
   <style>
     {BASE_CSS}
@@ -329,7 +347,7 @@ def render_processo_trabalhar(session: dict[str, str], processo: Processo) -> st
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SEI - Processo {escape(processo.nup)}</title>
   <style>{BASE_CSS}</style>
 </head>
@@ -391,7 +409,7 @@ def render_arvore(processo: Processo, relacionados: list[Processo]) -> str:
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
     {BASE_CSS}
     body {{ background: #fff; padding: 12px; }}
