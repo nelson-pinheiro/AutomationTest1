@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# pytest & Playwright
+.pytest_cache/
+test-results/
+playwright-report/
+blob-report/
+*.trace.zip
+
+# Ambiente e credenciais locais (NUNCA versionar)
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
